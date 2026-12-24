@@ -1,95 +1,81 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-Hant">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>張博軒 專業名片 V1</title>
-    <script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>張博軒｜點燃行銷・電子名片</title>
+  <script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+  <style>
+    :root{color-scheme:light;font-family:system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;color:#293547;background:#f2f4f7}
+    *{box-sizing:border-box}body{margin:0;padding:24px;min-height:100dvh;display:grid;place-items:center}.panel{width:min(450px,100%);background:#fff;border:1px solid #dce1e7;border-radius:18px;padding:28px;box-shadow:0 12px 36px #26354a12}.cover{display:block;width:100%;border-radius:10px;margin-bottom:20px}
+    h1{font-size:24px;margin:0 0 8px} p{line-height:1.7;margin:0 0 14px;color:#536984}.share,.site{display:block;width:100%;text-align:center;padding:13px 16px;border-radius:9px;margin-top:9px;font-size:16px;font-weight:700;text-decoration:none}.share{border:0;color:#fff;background:#293547;cursor:pointer}.share:disabled{opacity:.6;cursor:wait}.site{border:1px solid #dce1e7;color:#293547}#status{font-size:14px;margin:12px 0 0;min-height:1.5em}
+  </style>
 </head>
 <body>
-    <script>
-        const JACK_DATA = {
-            LIFF_ID: "2009678095-bKSTnWIJ",
-            BASE_URL: "https://joannahsu0327-maker.github.io/Jack/",
-            IMG_MAIN: "JACK_IMAGE.jpg",
-            IMG_INTRO: "DFP_IMAGE.jpg",
-            name: "張博軒",
-            title: "商業成長顧問 | 商業教育",
-            intro: "與新加坡國際資本體系合作\n協助企業建立可放大的商業結構",
-            hintText: "還不確定從哪開始？",
-            feature_Title: "你現在不是做不好\n是你的成長，還沒變成系統：", 
-            item1: "⚙️ 把你現在有效的成交方式 → 變成可複製系統",
-            item2: "📈 讓業績可以預測，而不是忽高忽低",
-            item3: "🧠 找出真正卡住成長的關鍵，而不是一直試錯",
-            item4: "👥 讓團隊也能成交，而不是全部靠你",      
-            url_Booking: "https://line.me/ti/p/l3Vd7yYLtP",
-            url_IG: "https://www.instagram.com/bboy_bigbear",
-            phone: "0956086826"
-        };
+<main class="panel">
+  <img class="cover" src="https://boxuan-growth.bboybigbear.chatgpt.site/business-card.jpg" alt="張博軒｜商業成長與自媒體操盤顧問">
+  <h1>張博軒｜點燃行銷</h1>
+  <p>商業成長與自媒體操盤顧問・共同創辦人</p>
+  <button type="button" class="share" id="share" disabled>分享電子名片到 LINE</button>
+  <a class="site" href="https://boxuan-growth.bboybigbear.chatgpt.site/?source=line-card">查看個人網站</a>
+  <p id="status" role="status" aria-live="polite">正在連接 LINE…</p>
+</main>
+<script>
+  // Original LIFF ID and contact endpoints retained. Update contact information if necessary.
+  const data = {
+    liffId: "2009678095-bKSTnWIJ",
+    name: "張博軒",
+    title: "商業成長與自媒體操盤顧問",
+    company: "點燃行銷｜共同創辦人",
+    site: "https://boxuan-growth.bboybigbear.chatgpt.site/?source=line-card",
+    cover: "https://boxuan-growth.bboybigbear.chatgpt.site/business-card.jpg",
+    line: "https://line.me/ti/p/l3Vd7yYLtP", instagram: "https://www.instagram.com/bboy_bigbear", phone: "0956086826",
+    shareUrl: "https://liff.line.me/2009678095-bKSTnWIJ"
+  };
+  const ink="#293547", muted="#536984", pale="#F1F4F7", white="#FFFFFF";
+  const txt=(text,opts={})=>({type:"text",text,wrap:true,color:ink,...opts});
+  const box=(contents,opts={})=>({type:"box",layout:"vertical",contents,...opts});
+  const btn=(label,uri,style="secondary")=>({type:"button",style,height:"sm",color:style==="primary"?ink:style==="secondary"?pale:muted,action:{type:"uri",label,uri}});
+  function makeFlex(){
+    return {type:"flex",altText:"張博軒｜點燃行銷・電子名片",contents:{type:"carousel",contents:[
+      {type:"bubble",size:"mega",
+        hero:{type:"image",url:data.cover,size:"full",aspectRatio:"40:21",aspectMode:"cover",action:{type:"uri",label:"查看個人網站",uri:data.site}},
+        body:box([txt(data.name,{size:"xl",weight:"bold"}),txt(data.title,{size:"sm",weight:"bold",color:muted}),txt(data.company,{size:"sm",color:muted,margin:"sm"}),txt("從流量到商業系統，協助企業突破成長瓶頸。",{size:"sm",margin:"lg"})],{spacing:"sm"}),
+        footer:box([btn("查看個人網站",data.site,"primary"),btn("加 LINE 好友",data.line)],{spacing:"sm"})},
+      {type:"bubble",size:"mega",
+        header:box([txt("SPARK MARKETING",{size:"xs",weight:"bold",color:"#A9BAD0"}),txt("點燃行銷",{size:"xl",weight:"bold",color:white,margin:"sm"})],{backgroundColor:ink,paddingAll:"20px"}),
+        body:box([txt("把成長變成可複製的系統",{size:"lg",weight:"bold"}),txt("我們協助企業梳理商業瓶頸，讓有效方法變成可持續的營運流程。",{size:"sm",color:muted,margin:"md"}),{type:"separator",margin:"lg"},txt("01｜獲客與內容策略",{size:"sm",weight:"bold",margin:"lg"}),txt("02｜顧問式轉化與私域經營",{size:"sm",weight:"bold"}),txt("03｜AI 與營運系統導入",{size:"sm",weight:"bold"})],{spacing:"lg"}),
+        footer:box([btn("查看服務與合作成果",data.site,"primary")])},
+      {type:"bubble",size:"mega",
+        body:box([txt("與我聯繫",{size:"xl",weight:"bold"}),txt("期待認識你，一起探索合作的可能。",{size:"sm",color:muted,margin:"md"}),{type:"separator",margin:"lg"},btn("加 LINE 好友",data.line,"primary"),btn("瀏覽我的個人網站",data.site),btn("追蹤 Instagram",data.instagram),btn("撥打電話","tel:"+data.phone)],{spacing:"md"}),
+        footer:box([btn("分享這張名片",data.shareUrl,"link")])}
+    ]}};
+  }
 
-        async function main() {
-            try {
-                await liff.init({ liffId: JACK_DATA.LIFF_ID });
-                if (!liff.isLoggedIn()) { liff.login(); return; }
-                
-                const ts = "?t=" + Date.now();
-                const res = await liff.shareTargetPicker([{
-                    "type": "flex", 
-                    "altText": "您好，這是 " + JACK_DATA.name + " 的專業名片",
-                    "contents": {
-                        "type": "carousel",
-                        "contents": [
-                            { 
-                                "type": "bubble", 
-                                "hero": { "type": "image", "url": JACK_DATA.BASE_URL + JACK_DATA.IMG_MAIN + ts, "size": "full", "aspectRatio": "3:4", "aspectMode": "cover" }, 
-                                "body": { "type": "box", "layout": "vertical", "contents": [ 
-                                    { "type": "text", "text": JACK_DATA.name, "weight": "bold", "size": "xl" }, 
-                                    { "type": "text", "text": JACK_DATA.title, "size": "sm", "color": "#fb966e", "weight": "bold" } 
-                                ] } 
-                            },
-                            { 
-                                "type": "bubble", 
-                                "hero": { "type": "image", "url": JACK_DATA.BASE_URL + JACK_DATA.IMG_INTRO + ts, "size": "full", "aspectRatio": "20:13", "aspectMode": "cover" }, 
-                                "body": { "type": "box", "layout": "vertical", "spacing": "lg", "contents": [
-                                    { "type": "text", "text": JACK_DATA.intro, "size": "xs", "color": "#888888", "wrap": true },
-                                    { "type": "text", "text": JACK_DATA.feature_Title, "weight": "bold", "size": "md", "color": "#fb966e", "wrap": true },
-                                    { "type": "box", "layout": "vertical", "spacing": "sm", "contents": [
-                                        { "type": "text", "text": JACK_DATA.item1, "size": "xs", "wrap": true },
-                                        { "type": "text", "text": JACK_DATA.item2, "size": "xs", "wrap": true },
-                                        { "type": "text", "text": JACK_DATA.item3, "size": "xs", "wrap": true },
-                                        { "type": "text", "text": JACK_DATA.item4, "size": "xs", "wrap": true }
-                                    ]}
-                                ]},
-                                "footer": { "type": "box", "layout": "vertical", "spacing": "sm", "contents": [ 
-                                    { "type": "text", "text": JACK_DATA.hintText, "size": "xs", "color": "#aaaaaa", "align": "center" },
-                                    { "type": "button", "style": "primary", "color": "#fb966e", "action": { "type": "uri", "label": "立即預約諮詢", "uri": JACK_DATA.url_Booking } } 
-                                ] }
-                            },
-                            { 
-                                "type": "bubble", 
-                                "body": { "type": "box", "layout": "vertical", "spacing": "md", "contents": [
-                                    { "type": "text", "text": "與我聯繫", "weight": "bold", "size": "lg" }, { "type": "separator" },
-                                    { "type": "box", "layout": "vertical", "spacing": "sm", "contents": [
-                                        { "type": "button", "style": "primary", "color": "#fb966e", "action": { "type": "uri", "label": "撥打電話", "uri": "tel:" + JACK_DATA.phone } },
-                                        { "type": "button", "style": "secondary", "color": "#EEEEEE", "action": { "type": "uri", "label": "加 LINE 好友", "uri": JACK_DATA.url_Booking } },
-                                        { "type": "button", "style": "secondary", "color": "#FEE8F0", "action": { "type": "uri", "label": "追蹤 Instagram", "uri": JACK_DATA.url_IG } },
-                                        { "type": "button", "style": "link", "height": "sm", "action": { "type": "uri", "label": "📤 分享名片", "uri": "https://liff.line.me/" + JACK_DATA.LIFF_ID } }
-                                    ]}
-                                ]}
-                            }
-                        ]
-                    }
-                }]);
-
-                if (res) {
-                    liff.closeWindow();
-                }
-            } catch (err) { 
-                console.error(err);
-                alert("啟動失敗，請檢查權限或網址設定");
-            }
-        }
-        main();
-    </script>
+  const button=document.getElementById("share"), status=document.getElementById("status");
+  let sharing=false;
+  async function share(){
+    if(sharing) return;
+    sharing=true;button.disabled=true;status.textContent="選擇要分享名片的 LINE 聯絡人";
+    try{
+      if(!liff.isApiAvailable("shareTargetPicker")) {status.textContent="此環境不支援分享，請使用 LINE 或支援的瀏覽器開啟原連結。";return;}
+      const result=await liff.shareTargetPicker([makeFlex()]);
+      if(result){status.textContent="名片已分享";if(liff.isInClient())liff.closeWindow();}
+      else status.textContent="尚未分享，可再次點擊按鈕。";
+    }catch(error){console.error(error);status.textContent="分享失敗，請確認 LIFF 分享權限後重試。";}
+    finally{sharing=false;button.disabled=false;}
+  }
+  button.addEventListener("click",share);
+  async function main(){
+    try{
+      await liff.init({liffId:data.liffId});
+      if(!liff.isLoggedIn()){liff.login();return;}
+      button.disabled=false;status.textContent="可以分享名片了";
+      await share();
+    }catch(error){console.error(error);status.textContent="無法連接 LINE。請使用原 LIFF 網址開啟，或直接瀏覽個人網站。";}
+  }
+  main();
+</script>
 </body>
 </html>
+
